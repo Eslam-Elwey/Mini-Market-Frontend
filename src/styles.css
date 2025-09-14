@@ -1,1 +1,149 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* ---------------- LIGHT THEME ---------------- */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: "light";
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f9f9f9;
+  --color-base-300: #f1f1f1;
+  --color-base-content: #2d2d2d;
+
+  --color-primary: #ff9900;
+  --color-primary-content: #ffffff;
+
+  --color-secondary: #0073e6;
+  --color-secondary-content: #ffffff;
+
+  --color-accent: #00b300;
+  --color-accent-content: #ffffff;
+
+  --color-neutral: #2d2d2d;
+  --color-neutral-content: #ffffff;
+
+  --color-info: #1e90ff;
+  --color-info-content: #ffffff;
+
+  --color-success: #28a745;
+  --color-success-content: #ffffff;
+
+  --color-warning: #ffcc00;
+  --color-warning-content: #ffffff;
+
+  --color-error: #dc3545;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.25rem;
+
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+
+  --border: 1px solid #ccc;
+  --depth: 0.25rem;
+  --noise: 0;
+}
+
+/* ---------------- DARK THEME ---------------- */
+@plugin "daisyui/theme" {
+  name: "dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+
+  --color-base-100: #121212;
+  --color-base-200: #1e1e1e;
+  --color-base-300: #2c2c2c;
+  --color-base-content: #e0e0e0;
+
+  --color-primary: #ff9900;
+  --color-primary-content: #121212;
+
+  --color-secondary: #0073e6;
+  --color-secondary-content: #121212;
+
+  --color-accent: #00b300;
+  --color-accent-content: #121212;
+
+  --color-neutral: #e0e0e0;
+  --color-neutral-content: #121212;
+
+  --color-info: #1e90ff;
+  --color-info-content: #121212;
+
+  --color-success: #28a745;
+  --color-success-content: #121212;
+
+  --color-warning: #ffcc00;
+  --color-warning-content: #121212;
+
+  --color-error: #dc3545;
+  --color-error-content: #121212;
+
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.25rem;
+
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+
+  --border: 1px solid #444;
+  --depth: 0.25rem;
+  --noise: 0;
+}
+
+@custom-variant dark (&:where([data-theme=light], [data-theme=dark] *));
+
+/* ---------------- GLOBAL STYLING ---------------- */
+a {
+  @apply cursor-pointer;
+}
+
+.container {
+  @apply mx-auto p-4 sm:px-6 lg:px-8;
+}
+
+.range {
+  --range-progress: var(--color-primary);
+}
+
+/* Hide scrollbar */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ---------------- FORM INPUTS ---------------- */
+/* Placeholder styling */
+input::placeholder,
+textarea::placeholder {
+  @apply text-gray-400; /* light gray only for placeholders */
+}
+
+/* Typed text in light mode */
+[data-theme="light"] input,
+[data-theme="light"] textarea {
+  @apply text-gray-900 font-semibold; /* dark text */
+}
+
+/* Typed text in dark mode */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea {
+  @apply text-gray-700 font-semibold; /* light text */
+}
+/* Gradient background for hero/sections */
+.bg-gradient-custom {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-secondary),
+    var(--color-accent)
+  );
+}
