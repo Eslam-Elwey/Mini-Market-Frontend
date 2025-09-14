@@ -1,0 +1,103 @@
+<!-- Container to center the form vertically and horizontally -->
+<div class="min-h-screen bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
+  <div class="w-full max-w-md bg-white p-6 rounded-lg shadow-lg">
+    <h2 class="text-2xl font-semibold text-center text-gray-700 mb-6">Sign Up</h2>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="space-y-4">
+      <!-- First Name -->
+      <div>
+        <label for="firstName" class="block text-sm font-medium text-gray-700">First Name</label>
+        <input
+          id="firstName"
+          formControlName="firstName"
+          type="text"
+          class="mt-2 p-3 w-full border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="First Name"
+        />
+        <div *ngIf="f['firstName'].touched && f['firstName'].invalid" class="text-red-500 text-sm mt-1">
+          <div *ngIf="f['firstName'].errors?.['required']">First name is required.</div>
+          <div *ngIf="f['firstName'].errors?.['minlength']">First name must be at least 3 characters long.</div>
+          <div *ngIf="f['firstName'].errors?.['noNumbers']">First name cannot contain numbers.</div>
+        </div>
+      </div>
+
+      <!-- Last Name -->
+      <div>
+        <label for="lastName" class="block text-sm font-medium text-gray-700">Last Name</label>
+        <input
+          id="lastName"
+          formControlName="lastName"
+          type="text"
+          class="mt-2 p-3 w-full border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Last Name"
+        />
+        <div *ngIf="f['lastName'].touched && f['lastName'].invalid" class="text-red-500 text-sm mt-1">
+          <div *ngIf="f['lastName'].errors?.['required']">Last name is required.</div>
+          <div *ngIf="f['lastName'].errors?.['minlength']">Last name must be at least 3 characters long.</div>
+          <div *ngIf="f['lastName'].errors?.['noNumbers']">Last name cannot contain numbers.</div>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+        <input
+          id="email"
+          formControlName="email"
+          type="email"
+          class="mt-2 p-3 w-full border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Email"
+        />
+        <div *ngIf="f['email'].touched && f['email'].invalid" class="text-red-500 text-sm mt-1">
+          <div *ngIf="f['email'].errors?.['required']">Email is required.</div>
+          <div *ngIf="f['email'].errors?.['email']">Invalid email format.</div>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+        <input
+          id="password"
+          formControlName="password"
+          type="password"
+          class="mt-2 p-3 w-full border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Password"
+        />
+        <div *ngIf="f['password'].touched && f['password'].invalid" class="text-red-500 text-sm mt-1">
+          <div *ngIf="f['password'].errors?.['required']">Password is required.</div>
+          <div *ngIf="f['password'].errors?.['minlength']">Password must be at least 8 characters long.</div>
+        </div>
+      </div>
+
+      <!-- Profile Image -->
+      <div>
+        <label for="image" class="block text-sm font-medium text-gray-700">Profile Image (optional)</label>
+        <input
+          id="image"
+          type="file"
+          accept="image/*"
+          (change)="onFileChange($event)"
+          class="mt-2 p-3 w-full border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        <div *ngIf="f['image'].touched && f['image'].errors?.['invalidImage']" class="text-red-500 text-sm mt-1">
+          Only image files (jpg, png, gif) are allowed.
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        [disabled]="isSubmitting"
+        class="w-full mt-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-400"
+      >
+        {{ isSubmitting ? 'Submitting...' : 'Sign Up' }}
+      </button>
+
+      <!-- Redirect to Login -->
+      <p class="text-center mt-4 text-sm text-gray-600">
+        Already have an account? <a [routerLink]="'/login'" class="text-blue-600 hover:underline">Login</a>
+      </p>
+    </form>
+  </div>
+</div>
