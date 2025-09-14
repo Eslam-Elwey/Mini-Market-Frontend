@@ -1,0 +1,35 @@
+<div
+  class="relative bg-cover bg-center min-h-screen overflow-hidden flex flex-col"
+  style="background-image: url('assets/cover.png')"
+>
+  <div class="absolute inset-0 bg-black/70"></div>
+  <div
+    class="relative z-10 flex flex-col items-center justify-center flex-grow text-center text-white"
+  >
+    <h1
+      class="text-5xl font-bold mb-4 animate__animated animate__fadeIn animate__delay-1s"
+    >
+      Welcome to MiniMarket
+    </h1>
+    <h2
+      class="text-xl mb-6 animate__animated animate__fadeIn animate__delay-1.5s"
+    >
+      You can find everything you need right here!
+    </h2>
+
+    <div class="space-x-4">
+      <a
+        routerLink="/signup"
+        class="btn btn-primary border-0 px-6 py-3 rounded-lg text-lg font-medium transform transition duration-300 hover:scale-105"
+      >
+        New User
+      </a>
+      <a
+        routerLink="/login"
+        class="btn btn-secondary border-0 px-6 py-3 rounded-lg text-lg font-medium transform transition duration-300 hover:scale-105"
+      >
+        Already a User
+      </a>
+    </div>
+  </div>
+</div>
