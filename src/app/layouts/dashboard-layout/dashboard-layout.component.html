@@ -1,0 +1,27 @@
+<div class="flex min-h-screen bg-gray-100">
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white shadow-md p-6">
+    <nav class="flex flex-col gap-4">
+      <a
+        routerLink="products"
+        routerLinkActive="bg-blue-500 text-white font-semibold rounded-md"
+        class="px-4 py-2 rounded-md hover:bg-blue-100 transition-colors"
+      >
+        📦 Products
+      </a>
+
+      <a
+        routerLink="users"
+        routerLinkActive="bg-blue-500 text-white font-semibold rounded-md"
+        class="px-4 py-2 rounded-md hover:bg-blue-100 transition-colors"
+      >
+        👥 Users
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6">
+    <router-outlet></router-outlet>
+  </main>
+</div>
