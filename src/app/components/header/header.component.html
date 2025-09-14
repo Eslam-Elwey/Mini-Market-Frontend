@@ -1,0 +1,32 @@
+<header
+  class="fixed top-0 left-0 w-full z-50 bg-base-100/90 backdrop-blur-md flex items-center justify-between px-8 py-4 shadow-md"
+>
+  <!-- Left: App Name -->
+  <div class="flex items-center">
+    <h1 class="text-2xl font-bold text-primary">MiniMarket</h1>
+  </div>
+
+  <!-- Center: User Info (only if logged in) -->
+  <div *ngIf="isLoggedIn$ | async" class="flex items-center space-x-3">
+    <span class="font-medium text-base">{{ userName }}</span>
+    <img
+      [src]="userImage"
+      alt="User"
+      class="h-9 w-9 rounded-full border border-gray-300"
+    />
+  </div>
+
+  <!-- Right: Auth Button + Theme -->
+  <div class="flex items-center space-x-4">
+    <ng-container *ngIf="isLoggedIn$ | async; else loginBtn">
+      <button (click)="logout()" class="btn rounded-2xl text-xl btn-md btn-secondary">Logout</button>
+    </ng-container>
+
+    <ng-template #loginBtn>
+      <a routerLink="/login" class="btn rounded-2xl text-xl btn-md btn-primary">Login</a>
+    </ng-template>
+
+    <!-- Theme toggle -->
+    <app-theme-button></app-theme-button>
+  </div>
+</header>

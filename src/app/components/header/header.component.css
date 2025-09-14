@@ -1,0 +1,23 @@
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Optional: Add any styles for the theme icons */
+.swap {
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.swap-off {
+  display: none;
+}
+
+input:checked ~ .swap-on {
+  display: none;
+}
+
+input:not(:checked) ~ .swap-off {
+  display: inline-block;
+}
